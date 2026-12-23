@@ -1,0 +1,925 @@
+/* Yaswanth Pothuru, personal academic website.
+   Classic editorial style: warm paper, ink rules, Sitka serif for the
+   content voice, Segoe UI for apparatus, one bottle-green accent.
+   System fonts only. No scripts, no background images, no fixed elements. */
+
+:root {
+  --paper: #f5f1e8;
+  --sheet: #fffdf8;
+  --ink: #1c1a17;
+  --text: #2b2722;
+  --muted: #574f45;
+  --accent: #1f4d3d;
+  --accent-deep: #133427;
+  --accent-line: rgba(31, 77, 61, 0.7);
+  --rule: #d3c7b3;
+  --rule-strong: #2a2520;
+
+  --serif-text: "Sitka Text", Sitka, Georgia, "Noto Serif", serif;
+  --serif-sub: "Sitka Subheading", "Sitka Text", Sitka, Georgia, "Noto Serif", serif;
+  --serif-head: "Sitka Heading", "Sitka Subheading", Sitka, Georgia, "Noto Serif", serif;
+  --serif-banner: "Sitka Banner", "Sitka Display", "Sitka Heading", Sitka, Georgia, "Noto Serif", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --gutter: 48px;
+  --w: min(1000px, calc(100% - 2 * var(--gutter)));
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--serif-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+/* Selected text: #fffdf8 on the accent (9.4:1); the highlight stands out
+   clearly from both the paper and the sheet background. */
+::selection { background: var(--accent); color: var(--sheet); }
+
+h1, h2, h3, p, ul, dl, dd, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  color: var(--accent-deep);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+main:focus { outline: none; }
+
+/* Text for screen readers only, e.g. "(opens in a new tab)" after an
+   external link. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Line-breaking helpers. Each span wraps one complete unit, so its text
+   stays a contiguous string. A .nm span never breaks across lines: a
+   coauthor name, an initial with the name it belongs to ("J. Mack"),
+   the closing words of a summary, or "Not Found" in the 404 heading.
+   An organisation phrase (.org) or a research keyword with its
+   semicolon (.kw) moves to the next line as a unit; as an inline-block
+   it wraps inside itself, rather than overflow, only when it cannot fit
+   on a line of its own (a very narrow screen or a large default text
+   size). */
+.nm { white-space: nowrap; }
+.org,
+.kw { display: inline-block; }
+
+/* Skip link: off-canvas above the page until focused. */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--sheet);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:hover { color: var(--sheet); }
+.skip-link:focus { top: 12px; }
+
+/* ---------- Masthead: running-head name, text nav, double ink rule ---------- */
+
+.masthead {
+  width: var(--w);
+  margin: 0 auto;
+}
+.masthead::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 3px;
+  background: var(--rule-strong);
+}
+.masthead-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 40px;
+  padding: 30px 0 8px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.brand {
+  font-family: var(--serif-text);
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 30px;
+}
+.main-nav a {
+  display: inline-block;
+  padding: 4px 1px 6px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--sans);
+  font-size: 0.96875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+}
+.main-nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+  text-decoration: none;
+}
+.main-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.page {
+  width: var(--w);
+  margin: 0 auto;
+}
+
+/* ---------- Home hero: name, role, affiliation, bio, links; portrait right ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  grid-template-areas:
+    "name  photo"
+    "role  photo"
+    "inst  photo"
+    "lead  photo"
+    "links photo"
+    ".     photo";
+  column-gap: 72px;
+  padding: 84px 0 92px;
+}
+.hero-name {
+  grid-area: name;
+  font-family: var(--serif-banner);
+  font-weight: 400;
+  font-size: 4rem;
+  line-height: 1.04;
+  color: var(--ink);
+}
+.identity-role {
+  grid-area: role;
+  margin-top: 18px;
+  font-family: var(--serif-sub);
+  font-style: italic;
+  font-size: 1.4375rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.identity-institution {
+  grid-area: inst;
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.hero .lead {
+  grid-area: lead;
+  margin-top: 30px;
+  max-width: 34em;
+  font-size: 1.1875rem;
+  line-height: 1.64;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.hero .lead::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-bottom: 26px;
+  background: var(--rule-strong);
+}
+.hero-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 30px;
+  margin-top: 24px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.hero-links a { overflow-wrap: anywhere; }
+.portrait {
+  grid-area: photo;
+  align-self: start;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 47% 50%;
+}
+
+/* ---------- Sections: ink rule over each, side-heads on wide screens ---------- */
+
+.section {
+  padding: 30px 0 80px;
+  border-top: 1px solid var(--rule-strong);
+}
+.section--first {
+  padding-top: 68px;
+  border-top: 0;
+}
+.section-title {
+  font-family: var(--serif-head);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.page-title {
+  font-family: var(--serif-banner);
+  font-size: 3rem;
+  line-height: 1.04;
+}
+.section-dek {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.section-dek a { overflow-wrap: anywhere; }
+.section-body {
+  min-width: 0;
+  margin-top: 28px;
+}
+.section-more {
+  margin-top: 24px;
+  font-family: var(--sans);
+  font-size: 0.96875rem;
+  line-height: 1.5;
+}
+.not-found {
+  max-width: 34em;
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  color: var(--text);
+}
+
+/* ---------- Research interests: three columns with column rules ---------- */
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.interests > li {
+  padding: 0 24px;
+  border-left: 1px solid var(--rule);
+}
+.interests > li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.interests > li:last-child { padding-right: 0; }
+.field {
+  display: block;
+  font-family: var(--serif-sub);
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.topics {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 0.96875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* research.html: the same CV list, stacked. It follows the papers below
+   1100px and moves into the side column under the page note above that. */
+.section-aside {
+  margin-top: 68px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-strong);
+}
+.interest-list { margin-top: 24px; }
+.interest-list li + li { margin-top: 16px; }
+.interest-list .topics { margin-top: 4px; }
+
+/* ---------- Paper entries: a sheet on the paper ---------- */
+
+.paper {
+  padding: 36px 48px 38px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+.paper + .paper { margin-top: 28px; }
+.meta-label {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* Two-line titles are balanced on purpose: greedy wrapping would strand
+   "of the Corporation" or "of Hybrid Work" on a weak second line. */
+.paper-title {
+  margin-top: 10px;
+  font-family: var(--serif-sub);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.24;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* Home-page sheets open with the title (no label above it). */
+.paper > .paper-title:first-child { margin-top: 0; }
+/* Coauthor names are .nm spans, so a line can break only between names;
+   "pretty" also keeps a lone name off the last line. Not "balance", which
+   would split the line at an arbitrary name. */
+.byline {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+/* Coauthor names link to their homepages, quietly: the byline's own colour
+   (7.9:1 on the sheet) with a thin underline in that colour at 70% (about
+   3.7:1) that darkens to ink on hover. Focus uses the global outline. */
+.byline a {
+  color: inherit;
+  text-decoration-color: rgba(87, 79, 69, 0.7);
+}
+.byline a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.paper-summary {
+  margin-top: 16px;
+  max-width: 33em;
+  font-size: 1.125rem;
+  line-height: 1.62;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.paper-links {
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: 0.96875rem;
+  line-height: 1.5;
+}
+/* The SSRN and arXiv links open in a new tab. A small arrow follows the
+   label; screen readers skip it and hear the hidden "opens in a new tab".
+   As an inline-block it sits outside the link underline, and line-height 1
+   keeps the row height unchanged. Segoe UI Symbol comes first so Windows
+   draws a plain text arrow, not an emoji. */
+.ext-arrow {
+  display: inline-block;
+  margin-left: 0.25em;
+  font-family: "Segoe UI Symbol", var(--sans);
+  font-size: 0.875em;
+  line-height: 1;
+}
+.talks {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+/* The label is set in the item face, semibold and in ink, so it anchors
+   the list and reads differently from the italic "* Presented by me"
+   legend below the talks. */
+.talks-label {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.talk-list { margin-top: 6px; }
+.talk-list li {
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+}
+.talk-list li + li { margin-top: 4px; }
+.when { color: var(--muted); }
+/* A talk's date, such as "(2027, scheduled)", never splits: on narrow
+   phones it moves to the next line as a unit. */
+.talk-list .when { white-space: nowrap; }
+.talk-legend {
+  margin-top: 10px;
+  font-family: var(--serif-text);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- CV-style entries: education and teaching ---------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.entry:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.entry:last-child { padding-bottom: 0; }
+.entry-title {
+  font-family: var(--serif-sub);
+  font-weight: 400;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.entry-date {
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: 3px;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* Balanced like the teaching.html course title: "FI 8462: Blockchain and /
+   Business Disruption" on phones, never a lone last word. */
+.entry-line {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+  text-wrap: balance;
+}
+.entry-meta {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Teaching page: the teaching assistantship as a sheet */
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.sheet-head .entry-date { padding-top: 0; }
+.teaching-entry .entry-meta { margin-top: 10px; }
+
+/* ---------- Skills (teaching page) ---------- */
+
+.skills > div {
+  display: grid;
+  grid-template-columns: 12.25rem minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.skills > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.skills > div:last-child { padding-bottom: 0; }
+.skills dt {
+  font-family: var(--serif-sub);
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.skills dd {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.contact > * { padding: 0 32px; }
+.contact > :first-child { padding-left: 0; }
+.contact > :last-child {
+  padding-right: 0;
+  border-left: 1px solid var(--rule);
+}
+.contact-email {
+  font-family: var(--serif-sub);
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+.contact-email a { overflow-wrap: anywhere; }
+/* LinkedIn, a plain text link with no logo, sits under the email. */
+.contact-linkedin {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.contact-address {
+  font-style: normal;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* ---------- CV page: one sheet with the PDF links ---------- */
+
+/* The sheet's closing line sits under a hairline, like the talks block in
+   a paper sheet. */
+.sheet-note {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sheet-note a { overflow-wrap: anywhere; }
+/* "Curriculum" nearly fills the 14rem (224px) side-head column in Sitka
+   Banner. Where a wider fallback serif is used, it overflows into the
+   column gap instead of breaking inside the word. */
+.section--cv .page-title { overflow-wrap: normal; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  width: var(--w);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 22px 0 48px;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.footer a { overflow-wrap: anywhere; }
+
+/* ---------- Wide screens: side-heads ---------- */
+
+/* The side-head column is set in rem (14rem = 224px at the 16px default)
+   so it grows in step with the page titles when the reader sets a larger
+   default text size. */
+@media (min-width: 1100px) {
+  .section {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: start;
+  }
+  .section-body { margin-top: 0; }
+
+  /* research.html: the papers span both rows on the right; the interests
+     sit in the side column directly under the h1 and its note. */
+  .section--research { grid-template-rows: auto 1fr; }
+  .section--research > .section-head { grid-column: 1; grid-row: 1; }
+  .section--research > .section-body { grid-column: 2; grid-row: 1 / span 2; }
+  .section--research > .section-aside {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top-color: var(--rule);
+  }
+  .section-aside .section-title { font-size: 1.5rem; }
+  .interest-list { margin-top: 16px; }
+  .interest-list .field { font-size: 1.1875rem; }
+}
+
+/* ---------- Tablet: stacked heads; hero keeps the desktop arrangement ---------- */
+
+@media (max-width: 1099px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 236px;
+    column-gap: 48px;
+    padding: 60px 0 76px;
+  }
+  .portrait {
+    margin-top: 6px;
+    padding: 7px;
+  }
+  .hero-name { font-size: 3.125rem; }
+  .identity-role {
+    margin-top: 14px;
+    font-size: 1.3125rem;
+  }
+  .hero .lead {
+    margin-top: 28px;
+    font-size: 1.125rem;
+  }
+  .hero .lead::before { margin-bottom: 22px; }
+  .section { padding: 28px 0 68px; }
+  .section--first { padding-top: 52px; }
+  /* Section titles keep the desktop 2rem here, a clear step above the
+     1.5625rem paper titles. */
+  .page-title { font-size: 2.75rem; }
+  .section-dek { margin-top: 14px; }
+  .section-body { margin-top: 24px; }
+  .paper { padding: 32px 40px 34px; }
+  .paper + .paper { margin-top: 24px; }
+  .paper-title { font-size: 1.5625rem; }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 699px) {
+  :root { --gutter: 20px; }
+  body { font-size: 1.0625rem; }
+
+  .masthead-bar {
+    display: block;
+    padding: 14px 0 2px;
+  }
+  .brand {
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 0.9375rem;
+  }
+  .main-nav { margin-top: 4px; }
+  .main-nav ul {
+    justify-content: space-between;
+    gap: 0 6px;
+  }
+  .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 0.9375rem;
+  }
+
+  /* Phone hero. The name column can never be narrower than the longer
+     word of the name (min-content), so "Yaswanth" and "Pothuru" never
+     break inside a word; if anything has to give, the portrait column
+     narrows instead. Below 390px the portrait column and the name also
+     scale down together. Portrait/name/name column: 148/36/184px at
+     390, ~142/35/175 at 375, ~137/33/165 at 360, ~122/30/140 at 320.
+     "Yaswanth" needs ~4.2em in Sitka Heading, so it fits with room to
+     spare. The square crop (the source photo is square) is about as tall
+     as the name plus role, so the affiliation stays close to them. */
+  .hero {
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, clamp(104px, 38vw, 148px));
+    grid-template-rows: auto auto 1fr auto auto auto;
+    grid-template-areas:
+      "name  photo"
+      "role  photo"
+      ".     photo"
+      "inst  inst"
+      "lead  lead"
+      "links links";
+    column-gap: 18px;
+    padding: 28px 0 52px;
+  }
+  .portrait {
+    margin-top: 4px;
+    padding: 6px;
+  }
+  .portrait img { aspect-ratio: 1 / 1; }
+  .hero-name {
+    font-family: var(--serif-head);
+    font-size: clamp(1.625rem, 9.25vw, 2.25rem);
+    line-height: 1.06;
+    overflow-wrap: normal;
+  }
+  .identity-role {
+    margin-top: 12px;
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+  .identity-institution {
+    margin-top: 18px;
+    font-size: 0.9375rem;
+  }
+  .hero .lead {
+    margin-top: 22px;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .hero .lead::before {
+    width: 36px;
+    margin-bottom: 20px;
+  }
+  .hero-links {
+    margin-top: 18px;
+    gap: 4px 26px;
+  }
+
+  .section { padding: 22px 0 52px; }
+  .section--first { padding-top: 34px; }
+  .section-title { font-size: 1.625rem; }
+  .page-title {
+    font-family: var(--serif-head);
+    font-size: 2.25rem;
+  }
+  .section-dek { margin-top: 12px; }
+  .not-found { font-size: 1.0625rem; }
+  .section-body { margin-top: 18px; }
+
+  .interests { grid-template-columns: minmax(0, 1fr); }
+  .interests > li,
+  .interests > li:last-child {
+    padding: 14px 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .interests > li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .interests > li:last-child { padding-bottom: 0; }
+  .field { font-size: 1.1875rem; }
+  .topics {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+  }
+
+  .paper {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 26px var(--gutter) 28px;
+    border-left: 0;
+    border-right: 0;
+  }
+  .paper + .paper { margin-top: 16px; }
+  .paper-title {
+    font-size: 1.3125rem;
+    line-height: 1.28;
+  }
+  /* A balanced three-line split of the longest title would break after
+     "Equity-"; greedy wrapping keeps "Equity-Based" whole on phones. */
+  .paper-title--long { text-wrap: pretty; }
+  .byline { font-size: 1rem; }
+  .paper-summary {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .talks { font-size: 0.90625rem; }
+
+  .entry-title,
+  .skills dt { font-size: 1.1875rem; }
+  .skills > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5px;
+  }
+  .section-aside {
+    margin-top: 52px;
+    padding-top: 22px;
+  }
+  .interest-list { margin-top: 18px; }
+
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact > *,
+  .contact > :last-child {
+    padding: 0;
+    border-left: 0;
+  }
+  .contact > :last-child {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer {
+    display: block;
+    padding: 20px 0 40px;
+  }
+  .footer-meta {
+    display: block;
+  }
+  .footer-meta > span { display: block; }
+  .footer-top { margin-top: 10px; }
+}
+
+/* ---------- Smallest phones (below 360px) ---------- */
+
+/* The five nav items stay on one row down to 320px: the side padding
+   tightens and the flex gap goes, while space-between still spreads the
+   items across the row. Every item stays at least 24px wide and 44px
+   tall. */
+@media (max-width: 359px) {
+  .main-nav ul { gap: 0; }
+  .main-nav a {
+    justify-content: center;
+    min-width: 24px;
+    padding: 0 2px;
+  }
+}
+
+/* ---------- Forced colours (e.g. Windows High Contrast) ---------- */
+
+/* Transparent borders are painted in forced colours, which would put the
+   current-page bar under every nav item. */
+@media (forced-colors: active) {
+  .main-nav a { border-bottom-color: Canvas; }
+  .main-nav a[aria-current="page"] { border-bottom-color: Highlight; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  html,
+  body { background: #fff; }
+  .skip-link,
+  .main-nav,
+  .masthead::after { display: none; }
+  .hero { padding: 12mm 0; }
+  .paper {
+    padding: 0;
+    border: 0;
+    background: none;
+    break-inside: avoid;
+  }
+  .section { padding: 6mm 0 10mm; }
+  a { color: inherit; }
+}
